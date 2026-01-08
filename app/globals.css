@@ -1,1 +1,54 @@
 @import "tailwindcss";
+
+/* 커스텀 색상 변수 */
+:root {
+  --cnu-blue: #004098;
+  --accent-red: #d32f2f;
+  --icon-blue: rgb(13, 110, 253); /* 아이콘용 밝은 파란색 */
+}
+
+/* Pretendard 폰트 적용 */
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui,
+    Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+  word-break: keep-all; /* 단어 중간에서 줄바꿈 방지 */
+  word-wrap: break-word; /* 긴 단어는 줄바꿈 허용 */
+}
+
+/* 스크롤바 숨기기 (스크롤 기능은 유지) */
+html {
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* 섹션 제목 스타일 - 원본 디자인과 동일하게 */
+.section-title {
+  color: var(--cnu-blue);
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px; /* 제목 바로 아래 */
+  width: 50px;
+  height: 3px;
+  background: var(--accent-red);
+}
